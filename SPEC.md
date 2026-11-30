@@ -528,7 +528,7 @@ LINUX_COMPUTER_USE_ALLOW_PAYMENT=false   # Block payment dialogs
 ```json
 {
   "name": "linux-computer-use",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "capabilities": ["desktop-control", "accessibility"],
   "transport": "stdio",
   "cache_ttl": 2,
@@ -587,4 +587,4 @@ RUN pip install -e .
 
 ---
 
-*Specification versioned: 0.1.0 (Initial)*
+*Specification versioned: 0.1.1*
