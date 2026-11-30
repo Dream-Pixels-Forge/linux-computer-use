@@ -5,6 +5,26 @@ All notable changes to `linux-computer-use` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] — 2026
+
+### Fixed
+
+- **MCP server compatibility with mcp 2.x SDK** (`mcp/server.py`, `agents/base.py`)
+  - Import `MCPServer` from `mcp.server.mcpserver` (venv layout) with fallback to
+    `mcp.server.fastmcp` (system layout), so the server starts under either SDK
+    major-version layout.
+  - Screenshot results use `ImageContent` with base64-encoded PNG data instead of
+    the removed `mcp.server.mcpserver.Image`.
+  - `ToolError` imported from `mcp.server.mcpserver.exceptions` with a local
+    fallback class for layouts that don't export it.
+- **Test suite**: `mcp.client.Client` import guarded with `ImportError` fallback
+  and `pytest.skip()` so unit tests collect under either mcp layout.
+
+### Added
+
+- **`skills/linux-computer-use/SKILL.md`** — agent skill wrapping this package
+  (quick start, MCP config, CLI commands, MCP tools, safety, troubleshooting).
+
 ## [0.2.0] — 2026
 
 ### Added
@@ -63,6 +83,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - uinput virtual keyboard (US layout) for compositors without a portal.
 - Portal token storage (keyring or file), sensitive-dialog blocking.
 
+[0.2.1]: https://github.com/Dream-Pixels-Forge/linux-computer-use/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Dream-Pixels-Forge/linux-computer-use/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Dream-Pixels-Forge/linux-computer-use/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Dream-Pixels-Forge/linux-computer-use/releases/tag/v0.1.0

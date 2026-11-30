@@ -1,7 +1,7 @@
 ---
 name: linux-computer-use
 description: Control Linux desktop via MCP — interact with windows, click elements, type text, take screenshots, and drag-and-drop. Works with X11, Wayland (read-only), and AT-SPI accessibility. Use when automating desktop tasks, testing AI agents against real GUI apps, or integrating desktop control into workflows.
-version: 0.2.0
+version: 0.2.1
 author: Dream Pixels Forge
 license: MIT
 platforms: [linux]
@@ -19,7 +19,7 @@ pip install -e .
 
 # 2. Verify the CLI works
 linux-computer-use status
-# Expected: MCP: available, Version: 0.2.0
+# Expected: MCP: available, Version: 0.2.1
 
 # 3. List open windows
 linux-computer-use list-windows

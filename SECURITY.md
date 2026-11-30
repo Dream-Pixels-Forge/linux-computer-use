@@ -450,6 +450,6 @@ SECURITY_CONFIG = {
 
 ---
 
-*This security specification is versioned 0.2.0.*
+*This security specification is versioned 0.2.1.*
 *Last reviewed: 2026-11-14*
 *Next review: 2027-05-14 (6 months)*

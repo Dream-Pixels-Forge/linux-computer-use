@@ -2,7 +2,7 @@
 
 **Branch:** `chore/8-release-automation` (worktree `/tmp/lcu-issue-8`)
 **Issue:** dream-pixels-forge/linux-computer-use#8 — `chore: add safe PyPI and GitHub release automation`
-**Package:** `linux-computer-use` (pyproject version `0.2.0`, build backend `poetry.core.masonry.api`)
+**Package:** `linux-computer-use` (pyproject version `0.2.1`, build backend `poetry.core.masonry.api`)
 
 ## Objective
 

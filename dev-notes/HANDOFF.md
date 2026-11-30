@@ -116,7 +116,7 @@ Dispatch a fresh implementer on `/tmp/lcu-issue-12` with the goal spec. Capture 
 1. Release workflow (#8) merged and CI green on the exact release commit.
 2. PyPI trusted publisher registered + `pypi` environment created.
 3. All applicable live-desktop gates pass (GTK under Weston CI already green; hardware-dependent Wayland tests documented or run).
-4. Clean-environment registry smoke test: `pip install linux-computer-use==0.2.0` imports successfully.
+4. Clean-environment registry smoke test: `pip install linux-computer-use==0.2.1` imports successfully.
 
 Do **not** tag or publish until the above are verified.
 

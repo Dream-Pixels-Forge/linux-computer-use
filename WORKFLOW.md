@@ -231,8 +231,8 @@ git push origin main
 4. **Sprint 4 (Week 4)**: Release preparation
    - Documentation finalization
    - Release notes
-   - Version bump to 0.2.0
+   - Version bump to 0.2.1
 
 ---
 
-*This workflow is versioned 0.2.0 and reviewed bi-weekly.*
+*This workflow is versioned 0.2.1 and reviewed bi-weekly.*
