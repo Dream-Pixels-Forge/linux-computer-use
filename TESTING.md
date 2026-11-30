@@ -552,5 +552,5 @@ Tests that fail consistently due to external factors (app updates, OS changes) s
 
 ---
 
-*This test strategy is versioned 0.1.1.*
+*This test strategy is versioned 0.2.0.*
 *Last updated: 2026-11-14*

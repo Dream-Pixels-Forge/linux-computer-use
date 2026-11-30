@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (must match pyproject.toml, e.g. 0.1.1)"
+        description: "Release version (must match pyproject.toml, e.g. 0.2.0)"
         required: true
         type: string
 

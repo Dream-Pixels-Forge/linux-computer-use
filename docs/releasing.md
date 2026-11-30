@@ -7,8 +7,8 @@ All releases go through `.github/workflows/release.yml`; there is no manual
 ## Version rule
 
 The release version **must equal** `[project].version` in `pyproject.toml`
-(exactly, e.g. `0.1.1`) and must be a strict semver release version. The tag
-is always `v<version>` (e.g. `v0.1.1`).
+(exactly, e.g. `0.2.0`) and must be a strict semver release version. The tag
+is always `v<version>` (e.g. `v0.2.0`).
 
 ## Two ways to cut a release
 
@@ -17,8 +17,8 @@ is always `v<version>` (e.g. `v0.1.1`).
 On `main`:
 
 ```bash
-git tag -a v0.1.1 -m "Release v0.1.1"
-git push origin v0.1.1
+git tag -a v0.2.0 -m "Release v0.2.0"
+git push origin v0.2.0
 ```
 
 The `push.tags: ["v*"]` trigger starts the workflow, which validates the tag
