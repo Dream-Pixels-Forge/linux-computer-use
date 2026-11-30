@@ -1,7 +1,6 @@
 """MCP server for linux_computer_use.
 
-Built on the MCP Python SDK v2 high-level server (``MCPServer``, formerly
-``FastMCP``). Tools are registered with decorators and their input schemas are
+Built on the MCP Python SDK v2 high-level server (``FastMCP``). Tools are registered with decorators and their input schemas are
 generated from the function signatures.
 
 Run it with ``python -m linux_computer_use.mcp`` or ``linux-computer-use start``.
@@ -18,8 +17,21 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Literal, Protocol, TypeVar
 
-from mcp.server.mcpserver import Image, MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
+import base64
+
+try:
+    # mcp 2.x with MCPServer in mcpserver (venv layout)
+    from mcp.server.mcpserver import MCPServer
+    from mcp.server.mcpserver.exceptions import ToolError
+except ImportError:
+    # mcp 2.x with FastMCP in fastmcp (system layout)
+    from mcp.server.fastmcp import FastMCP as MCPServer
+
+    class ToolError(Exception):
+        pass
+
+
+from mcp.types import ImageContent as Image
 from PIL import Image as PILImage
 
 from linux_computer_use import __version__
@@ -261,7 +273,6 @@ def discover_apps(dirs: list[Path] | None = None) -> list[dict[str, Any]]:
 
 mcp = MCPServer(
     SERVER_NAME,
-    version=__version__,
     instructions=(
         "Control the Linux desktop. Start with list_windows, then get_window_state "
         "to read a window's elements before acting on them by index. Verify each "
@@ -478,7 +489,8 @@ def _require_screen_positions(driver: DesktopDriver, window_id: int) -> None:
 
 def _image_result(tool: str, args: dict[str, Any], path: Path) -> list[Any]:
     _audit(tool, args, {"effect": "success"})
-    return [Image(path=path), json.dumps({"path": str(path), **args})]
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    return [Image(type="image", data=data, mimeType="image/png"), json.dumps({"path": str(path), **args})]
 
 
 @tool(structured_output=False)

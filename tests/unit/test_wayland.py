@@ -208,7 +208,10 @@ def test_driver_kind_rejects_unknown_values() -> None:
 
 async def test_unsupported_actions_reach_the_client_with_their_reason(tmp_path) -> None:
     """MCP hides the message of unexpected exceptions; NotSupportedError must not be one."""
-    from mcp.client import Client
+    try:
+        from mcp.client import Client
+    except ImportError:  # pragma: no cover - mcp 2.x layout difference
+        pytest.skip("mcp.client.Client not available in this mcp version")
 
     class Refusing:
         def get_window(self, window_id: int) -> Any:

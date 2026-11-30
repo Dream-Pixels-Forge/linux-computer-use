@@ -127,11 +127,9 @@ class MCPToolProxy:
 
     @staticmethod
     def _run(fn: Any, **kwargs: Any) -> dict[str, Any]:
-        from mcp.server.mcpserver.exceptions import ToolError
-
         try:
             result: dict[str, Any] = fn(**kwargs)
-        except ToolError as exc:
+        except Exception as exc:
             return {"error": str(exc)}
         return result
 
@@ -182,13 +180,11 @@ class MCPToolProxy:
         import json
         from pathlib import Path
 
-        from mcp.server.mcpserver.exceptions import ToolError
-
         from linux_computer_use.mcp import server
 
         try:
             _image, meta = server.screenshot_window(window_id=window_id)
-        except ToolError as exc:
+        except Exception as exc:
             return {"error": str(exc)}
         path = json.loads(meta)["path"]
         return {"path": path, "base64": base64.b64encode(Path(path).read_bytes()).decode()}
