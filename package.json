@@ -1,6 +1,6 @@
 {
   "name": "linux-computer-use",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript types for the linux-computer-use MCP server",
   "type": "module",
   "types": "./dist/types/index.d.ts",

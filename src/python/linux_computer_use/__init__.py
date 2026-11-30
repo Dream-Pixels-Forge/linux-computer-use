@@ -1,6 +1,6 @@
 """linux_computer_use - Unified Linux desktop control layer."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = "Dream Pixels Forge"
 
 from linux_computer_use.agents.antigravity import AntiGravityIntegration
