@@ -468,7 +468,7 @@ def test_uinput_named_keys(device: FakeUInputDevice, keys: str, codes: list[int]
 
 
 def test_uinput_refuses_unknown_layouts_and_missing_device(device: FakeUInputDevice) -> None:
-    with pytest.raises(NotSupportedError, match="only us is supported"):
+    with pytest.raises(NotSupportedError, match="only de, us is supported"):
         make_keyboard(device, "fr")
 
     def denied(_p: str, _f: int) -> int:

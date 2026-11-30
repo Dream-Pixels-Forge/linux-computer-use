@@ -55,8 +55,22 @@ XML = """
       <arg type="o" direction="in"/><arg type="a{sv}" direction="in"/>
       <arg type="i" direction="in"/><arg type="u" direction="in"/>
     </method>
+    <method name="NotifyPointerMotionAbsolute">
+      <arg type="o" direction="in"/><arg type="a{sv}" direction="in"/>
+      <arg type="o" direction="in"/><arg type="d" direction="in"/><arg type="d" direction="in"/>
+    </method>
+    <method name="NotifyPointerButton">
+      <arg type="o" direction="in"/><arg type="a{sv}" direction="in"/>
+      <arg type="i" direction="in"/><arg type="u" direction="in"/>
+    </method>
     <property name="AvailableDeviceTypes" type="u" access="read"/>
     <property name="version" type="u" access="read"/>
+  </interface>
+  <interface name="org.freedesktop.portal.ScreenCast">
+    <method name="SelectSources">
+      <arg type="o" direction="in"/><arg type="a{sv}" direction="in"/>
+      <arg type="o" direction="out"/>
+    </method>
   </interface>
 </node>
 """

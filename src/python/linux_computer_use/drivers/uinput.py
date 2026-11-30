@@ -7,7 +7,7 @@ unless the operator sets ``LCU_WAYLAND_UINPUT=us``:
 
 - **The value names the keyboard layout.** uinput sends physical key codes,
   not characters, so the server must know which layout the desktop uses.
-  Only ``us`` is supported; a character the layout can't type is refused.
+  ``us`` and ``de`` are supported; a character the layout can't type is refused.
 - **Access is a setup-time decision.** /dev/uinput normally needs root, or a
   udev rule giving a group access. Any process with that access can type
   anywhere, including into a lock screen, so grant it only on machines the
@@ -94,7 +94,23 @@ def _us_layout() -> dict[int, tuple[int, bool]]:
     return table
 
 
-LAYOUTS: dict[str, dict[int, tuple[int, bool]]] = {"us": _us_layout()}
+def _de_layout() -> dict[int, tuple[int, bool]]:
+    """German QWERTZ: y and z swap physical positions versus US QWERTY.
+
+    A starting point; the remaining punctuation keys share the US codes and
+    should be verified against a real German keyboard before production use.
+    Full xkbcommon-driven tables are deferred (subgoal 07, step 3).
+    """
+    table = dict(_us_layout())
+    # Physical key at US 'y' position prints 'z' on German, and vice versa.
+    table[ord("y")] = (44, False)   # was code 21; now the physical 'z' key
+    table[ord("Y")] = (44, True)
+    table[ord("z")] = (21, False)   # was code 44; now the physical 'y' key
+    table[ord("Z")] = (21, True)
+    return table
+
+
+LAYOUTS: dict[str, dict[int, tuple[int, bool]]] = {"us": _us_layout(), "de": _de_layout()}
 
 
 def layout_name(environ: Any = None) -> str | None:
@@ -123,6 +139,7 @@ class UInputKeyboard:
                 "supported."
             )
         self.layout = LAYOUTS[layout]
+        self.layout_name = layout
         self._ioctl, self._write = ioctl, writer
         self.closed = False
         try:
@@ -160,8 +177,8 @@ class UInputKeyboard:
             char = chr(keysym) if keysym < 0x110000 else ""
             shown = repr(char) if char.isprintable() and char else f"keysym {keysym:#x}"
             raise NotSupportedError(
-                f"{shown} can't be typed with uinput on a US layout; it only sends "
-                "physical key codes."
+                f"{shown} can't be typed with uinput on a {self.layout_name} layout; "
+                "it only sends physical key codes."
             )
         code, shift = entry
         if pressed:
